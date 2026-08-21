@@ -1,0 +1,18 @@
+# Staging de repositórios clonados (curadoria antes de entrar no produto)
+_clones/
+
+# Claude Code — configuração local da máquina
+.claude/settings.local.json
+
+# Backlog interno do produto (não é vendido)
+TODO.md
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Diversos
+*.log
+node_modules/
+.env
+.env.*
