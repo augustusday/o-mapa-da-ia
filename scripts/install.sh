@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# O Mapa da IA — instalador de skills e agents para Claude Code / Claude Cowork
+# O Mapa da IA — instalador de skills e agents
 #
 # Uso:
-#   ./scripts/install.sh                          # menu interativo: escolha os packs
-#   ./scripts/install.sh --all                    # instala tudo
-#   ./scripts/install.sh --pack seo --pack marketing
+#   ./scripts/install.sh                          # modo guiado: escolha os packs e a pasta
+#   ./scripts/install.sh --pasta ~/Empresa --all  # instala tudo na pasta da empresa
+#   ./scripts/install.sh --pack seo --pack marketing --pasta ~/Empresa
+#   ./scripts/install.sh --global --all           # instala no computador todo (~/.claude)
 #   ./scripts/install.sh --listar [--pack X]      # só lista, não instala
-#   ./scripts/install.sh --projeto [...]          # instala no .claude/ do diretório atual
 #
 # Packs disponíveis:
 #   seo · marketing · documentos · design · video · financas · mercado-financeiro · produtividade
@@ -15,7 +15,8 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="$REPO_DIR/scripts/manifest.tsv"
-DESTINO="$HOME/.claude"
+DESTINO=""
+PASTA_EMPRESA=""
 MODO="instalar"
 PACKS=""
 TODOS_PACKS="seo marketing documentos design video financas mercado-financeiro produtividade"
@@ -60,6 +61,24 @@ pack_valido() {
   case " $TODOS_PACKS " in *" $1 "*) return 0 ;; *) return 1 ;; esac
 }
 
+limpar_caminho() { # remove aspas e espaços que vêm ao arrastar a pasta para o terminal
+  local c="$1"
+  c="${c#"${c%%[![:space:]]*}"}"; c="${c%"${c##*[![:space:]]}"}"
+  c="${c%\'}"; c="${c#\'}"; c="${c%\"}"; c="${c#\"}"
+  case "$c" in "~"*) c="$HOME${c#\~}" ;; esac
+  echo "${c%/}"
+}
+
+usar_pasta() { # define o destino como <pasta-da-empresa>/.claude
+  local p; p="$(limpar_caminho "$1")"
+  if [ -z "$p" ] || [ ! -d "$p" ]; then
+    echo "❌ Pasta não encontrada: ${p:-"(vazio)"}"
+    return 1
+  fi
+  PASTA_EMPRESA="$p"
+  DESTINO="$p/.claude"
+}
+
 while [ $# -gt 0 ]; do
   case "$1" in
     --pack)
@@ -70,8 +89,10 @@ while [ $# -gt 0 ]; do
       PACKS="$PACKS $1"
       ;;
     --all|--tudo) PACKS="$TODOS_PACKS" ;;
+    --pasta) shift; usar_pasta "${1:-}" || exit 1 ;;
+    --projeto) usar_pasta "$(pwd)" || exit 1 ;;
+    --global) DESTINO="$HOME/.claude" ;;
     --listar) MODO="listar" ;;
-    --projeto) DESTINO="$(pwd)/.claude" ;;
     -h|--help) grep '^#' "$0" | sed 's/^# \{0,1\}//' | sed '1d'; exit 0 ;;
     *) echo "Opção desconhecida: $1 (use --help)"; exit 1 ;;
   esac
@@ -81,7 +102,7 @@ done
 echo "🗺️  O Mapa da IA"
 echo
 
-# Sem pack escolhido: menu interativo (ou lista geral no --listar)
+# ── Escolha dos packs ────────────────────────────────────────────────
 if [ -z "$PACKS" ]; then
   i=1
   for p in $TODOS_PACKS; do
@@ -97,11 +118,11 @@ if [ -z "$PACKS" ]; then
     exit 0
   fi
   if [ ! -t 0 ]; then
-    echo "Escolha os packs com --pack <nome> (repetível) ou --all. Ex.:"
-    echo "  ./scripts/install.sh --pack seo --pack marketing"
+    echo "Escolha os packs com --pack <nome> (repetível) ou --all, e a pasta com --pasta <caminho>. Ex.:"
+    echo "  ./scripts/install.sh --pasta ~/MinhaEmpresa --pack seo --pack marketing"
     exit 1
   fi
-  printf 'Quais packs instalar? (números ou nomes separados por espaço, ou "tudo"): '
+  printf 'Quais áreas instalar? (números ou nomes separados por espaço, ou "tudo"): '
   read -r resposta
   for escolha in $resposta; do
     case "$escolha" in
@@ -120,6 +141,30 @@ if [ -z "$PACKS" ]; then
         ;;
     esac
   done
+  echo
+fi
+
+# ── Escolha do destino ───────────────────────────────────────────────
+if [ "$MODO" = "instalar" ] && [ -z "$DESTINO" ]; then
+  if [ ! -t 0 ]; then
+    echo "Indique onde instalar: --pasta <caminho da pasta da empresa> ou --global"; exit 1
+  fi
+  echo "Onde instalar?"
+  echo "  1) Na pasta da minha empresa (recomendado) — as skills funcionam quando a IA trabalha nessa pasta"
+  echo "  2) No computador todo — as skills funcionam em qualquer pasta"
+  printf 'Escolha [1/2]: '
+  read -r onde
+  case "$onde" in
+    2) DESTINO="$HOME/.claude" ;;
+    *)
+      while [ -z "$DESTINO" ]; do
+        printf 'Caminho da pasta da empresa (dica: arraste a pasta para esta janela e dê Enter): '
+        read -r caminho
+        [ -z "$caminho" ] && { echo "Cancelado."; exit 1; }
+        usar_pasta "$caminho" || true
+      done
+      ;;
+  esac
   echo
 fi
 
@@ -161,6 +206,11 @@ if [ "$instalados" -eq 0 ]; then
 elif [ "$MODO" = "listar" ]; then
   echo "$instalados item(ns) no(s) pack(s):$PACKS"
 else
-  echo "🎉 $instalados item(ns) instalado(s). Abra uma nova sessão do Claude Code para usar."
+  echo "🎉 $instalados item(ns) instalado(s)."
+  if [ -n "$PASTA_EMPRESA" ]; then
+    echo "   Abra o Claude Code ou o Cowork NA PASTA \"$PASTA_EMPRESA\" para usar as skills."
+  else
+    echo "   Abra uma nova sessão do Claude Code para usar."
+  fi
   echo "   Para adicionar outro pack depois, rode o instalador de novo."
 fi

@@ -16,3 +16,6 @@ Thumbs.db
 node_modules/
 .env
 .env.*
+
+# Artefatos de build (ZIP de entrega)
+dist/

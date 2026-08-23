@@ -1,66 +1,61 @@
-# 🗺️ O Mapa da IA
+<p align="center">
+  <img src="assets/banner.png" alt="O Mapa da IA" width="720">
+</p>
 
-**159 skills e 18 sub-agents prontos** para instalar nas principais ferramentas de IA agêntica: Claude Code, Claude Cowork, Codex e outras.
+<h3 align="center">Monte a central de IA da sua empresa em 15 minutos — sem saber programar.</h3>
 
-Você não precisa aprender engenharia de prompt, nem montar agentes do zero. Clone, instale, use.
+<p align="center"><b>159 skills prontas · 18 agentes · setup guiado pela própria IA</b></p>
 
 ---
 
-## O que vem dentro
+Você já paga por inteligência artificial. Mas ela não conhece o seu negócio: não sabe o que você vende, para quem, nem como a sua marca fala. Por isso as respostas saem genéricas — e você fica reescrevendo tudo.
 
-| Área | Skills | Destaques |
-|---|---|---|
-| 🔍 SEO | 31 | Auditoria completa de sites, SEO técnico, local, e-commerce, GEO/citações em IA |
-| 📣 Marketing | 44 | Copywriting, ads, cold email, CRO, pricing, lançamentos, retenção |
-| 📄 Documentos & Escritório | 4 | Suíte Studio (autoral): Word, Excel, PowerPoint e PDF de verdade, em qualquer plataforma |
-| 💼 Finanças Empresariais | 18 | Planejamento financeiro, valuation, unit economics, pitch deck |
-| 📈 Mercado Financeiro | 46 | Avançado: modelos DCF/LBO, earnings, IC memos, KYC, fund admin |
-| 🎨 Design | 2 | Filosofia de design da Apple e design engineering de Emil Kowalski |
-| 🎬 Vídeo & Motion | 1 | HyperFrames: vídeos, explainers e motion graphics por IA |
-| 🛠️ Produtividade & Criação | 13 | Criação de skills e MCPs, artefatos web, arte algorítmica, temas |
+**O Mapa da IA resolve isso de uma vez.** Você recebe uma pasta que a própria IA configura para você: ela entrevista você sobre a sua empresa, monta o contexto do negócio e instala as habilidades das áreas que você escolher. A partir daí, toda resposta sai com as suas ofertas, o seu público e o seu tom de voz.
 
-Além disso, **18 sub-agents** de SEO para o Claude Code, acionados automaticamente pelas skills.
+## O que você recebe
 
-> 📚 Lista completa com descrições: [CATALOGO.md](CATALOGO.md)
+- **Setup guiado por IA** — você não configura nada; responde perguntas simples e a IA monta tudo sozinha
+- **159 skills** em 8 áreas: SEO, marketing, documentos (Word, Excel, PowerPoint, PDF), finanças, mercado financeiro, design, vídeo e produtividade
+- **18 agentes especializados** de SEO, acionados automaticamente
+- **Aula de implementação** — do zero à primeira entrega, na tela, passo a passo
+- **Lista de ferramentas recomendadas (PDF)** — o que conectar à sua IA e para quê
+- **Atualizações incluídas** na área de membros
 
-| Pasta | O que é |
-|---|---|
-| [`skills/`](skills/) | As 159 skills — pacotes de instruções que ensinam a IA a executar tarefas específicas |
-| [`agents/`](agents/) | Sub-agents especializados — assistentes com papel, ferramentas e comportamento definidos |
-| [`docs/`](docs/) | Guias de instalação passo a passo por plataforma |
-| [`scripts/`](scripts/) | Instalador automático (1 comando) |
+> 📚 Quer ver tudo que está dentro? [Lista completa das skills](CATALOGO.md)
 
-> 📖 **Comece por aqui:** [docs/comece-aqui.md](docs/comece-aqui.md)
+## Como funciona
 
-## Instalação rápida (Claude Code)
+1. **Descompacte** a pasta no seu computador
+2. **Abra a pasta** na sua IA (Claude Code, Claude Cowork ou Codex)
+3. **Diga: "Instale meu setup"** — e responda as perguntas sobre o seu negócio
 
-```bash
-git clone https://github.com/augustusday/o-mapa-da-ia.git
-cd o-mapa-da-ia
-./scripts/install.sh
-```
+Em cerca de 15 minutos a pasta vira a central de IA da sua empresa. Depois é só abrir e pedir: *"escreva uma proposta"*, *"crie um anúncio"*, *"monte o fluxo de caixa"*.
 
-O instalador abre um **menu de packs** — instale só as áreas que o seu negócio usa (recomendado: menos skills instaladas = respostas mais rápidas e precisas da IA). Para instalar direto, sem menu:
+## Pré-requisitos
 
-```bash
-./scripts/install.sh --pack seo --pack marketing   # packs escolhidos
-./scripts/install.sh --all                         # tudo de uma vez
-```
+- Uma conta **Claude** com plano pago (a partir de ~US$20/mês, contratada direto com a Anthropic — mostro como na aula)
+- Um computador (macOS, Windows ou Linux)
+- **Zero conhecimento técnico** — a aula cobre tudo
 
-As skills vão para `~/.claude/skills/` e os agents para `~/.claude/agents/`. Na próxima sessão do Claude Code, tudo já estará disponível.
+## Garanta o seu
 
-Para outras plataformas, veja os guias em [`docs/instalacao/`](docs/instalacao/).
+**R$39** no lançamento — o preço sobe nas próximas turmas.
 
-## Requisitos
+<p align="center">
+  <a href="#"><b>👉 QUERO O MAPA DA IA →</b></a>
+  <!-- TODO: substituir "#" pelo link de checkout -->
+</p>
 
-- **Claude Code** (CLI, app desktop ou extensão de IDE) — ou outra plataforma compatível listada nos guias
-- macOS ou Linux para o instalador automático (no Windows, siga o passo a passo manual dos guias)
+## Perguntas frequentes
 
-## Suporte
+**Preciso saber programar?** Não. A IA faz a instalação sozinha e a aula mostra cada passo.
 
-<!-- TODO: adicionar canal de suporte (e-mail, comunidade, WhatsApp etc.) -->
+**Funciona para o meu tipo de negócio?** Sim — o setup entrevista você e monta tudo em cima do *seu* negócio, seja serviço, comércio ou indústria.
 
-## Licença
+**Tem algum custo além do produto?** Só a assinatura do Claude, que você contrata direto com a Anthropic. Algumas skills avançadas de SEO usam serviços externos opcionais.
 
-Este é um produto pago. O uso é pessoal e intransferível — veja [LICENSE.md](LICENSE.md).
-Componentes baseados em projetos open-source mantêm suas licenças originais na pasta de cada skill — atribuições completas em [TERCEIROS.md](TERCEIROS.md).
+**Como recebo atualizações?** Novas versões chegam na sua área de membros, sem custo extra.
+
+---
+
+<sub>Produto pago, de uso pessoal e intransferível — [LICENSE.md](LICENSE.md). Componentes de código aberto mantêm suas licenças originais — atribuições em [TERCEIROS.md](TERCEIROS.md).</sub>
