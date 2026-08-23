@@ -21,6 +21,17 @@ Você já paga por inteligência artificial. Mas ela não conhece o seu negócio
 - **Lista de ferramentas recomendadas (PDF)** — o que conectar à sua IA e para quê
 - **Atualizações incluídas** na área de membros
 
+| Área | Skills | Destaques |
+|---|---|---|
+| 🔍 SEO | 31 | Auditoria completa de sites, SEO técnico, local, e-commerce, GEO/citações em IA |
+| 📣 Marketing | 44 | Copywriting, ads, cold email, CRO, pricing, lançamentos, retenção |
+| 📄 Documentos & Escritório | 4 | Suíte Studio (autoral): Word, Excel, PowerPoint e PDF de verdade, em qualquer plataforma |
+| 💼 Finanças Empresariais | 18 | Planejamento financeiro, valuation, unit economics, pitch deck |
+| 📈 Mercado Financeiro | 46 | Avançado: modelos DCF/LBO, earnings, IC memos, KYC, fund admin |
+| 🎨 Design | 2 | Filosofia de design da Apple e design engineering de Emil Kowalski |
+| 🎬 Vídeo & Motion | 1 | HyperFrames: vídeos, explainers e motion graphics por IA |
+| 🛠️ Produtividade & Criação | 13 | Criação de skills e MCPs, artefatos web, arte algorítmica, temas |
+
 > 📚 Quer ver tudo que está dentro? [Lista completa das skills](CATALOGO.md)
 
 ## Como funciona
