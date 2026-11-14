@@ -416,7 +416,5 @@ Ideas to A/B test with expected outcomes
 
 ## Related Skills
 
-- **signup**: For account creation forms
-- **popups**: For forms inside popups/modals
 - **cro**: For the page containing the form
-- **ab-testing**: For testing form changes
+- **ads-test**: To design and read tests of form changes (hypothesis, sample size, duration)

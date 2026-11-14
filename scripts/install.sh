@@ -4,12 +4,12 @@
 # Uso:
 #   ./scripts/install.sh                          # modo guiado: escolha os packs e a pasta
 #   ./scripts/install.sh --pasta ~/Empresa --all  # instala tudo na pasta da empresa
-#   ./scripts/install.sh --pack seo --pack marketing --pasta ~/Empresa
+#   ./scripts/install.sh --pack ads --pack marketing --pasta ~/Empresa
 #   ./scripts/install.sh --global --all           # instala no computador todo (~/.claude)
 #   ./scripts/install.sh --listar [--pack X]      # só lista, não instala
 #
 # Packs disponíveis:
-#   seo · marketing · documentos · design · video · financas · mercado-financeiro · produtividade
+#   ads · marketing · video · conexoes
 
 set -euo pipefail
 
@@ -19,32 +19,24 @@ DESTINO=""
 PASTA_EMPRESA=""
 MODO="instalar"
 PACKS=""
-TODOS_PACKS="seo marketing documentos design video financas mercado-financeiro produtividade"
+TODOS_PACKS="ads marketing video conexoes"
 
 slug_da_categoria() {
   case "$1" in
-    "SEO") echo seo ;;
+    "Tráfego Pago") echo ads ;;
     "Marketing") echo marketing ;;
-    "Documentos & Escritório") echo documentos ;;
-    "Design") echo design ;;
-    "Vídeo & Motion") echo video ;;
-    "Finanças Empresariais") echo financas ;;
-    "Mercado Financeiro") echo mercado-financeiro ;;
-    "Produtividade & Criação") echo produtividade ;;
+    "Vídeo") echo video ;;
+    "Conexões") echo conexoes ;;
     *) echo outros ;;
   esac
 }
 
 descricao_do_pack() {
   case "$1" in
-    seo) echo "SEO completo: auditorias, conteúdo, SEO local e técnico" ;;
-    marketing) echo "Copywriting, ads, cold email, CRO, pricing, lançamentos" ;;
-    documentos) echo "Suíte Studio: Word, Excel, PowerPoint e PDF" ;;
-    design) echo "Design de interfaces (Apple + Emil Kowalski)" ;;
-    video) echo "HyperFrames: vídeos e motion graphics por IA" ;;
-    financas) echo "Finanças do negócio: planejamento, valuation, pitch" ;;
-    mercado-financeiro) echo "Avançado: bancos, fundos, M&A, research" ;;
-    produtividade) echo "Criação de skills e MCPs, artefatos web, arte, temas" ;;
+    ads) echo "Tráfego pago em 12 plataformas: diagnóstico, planejamento, criativos, lançamento, otimização, relatórios" ;;
+    marketing) echo "Apoio de marketing: copy, edição de texto, redes sociais, pesquisa com clientes, conversão" ;;
+    video) echo "Editor de vídeo por IA (video-use) e HyperFrames: cortes, legendas, animações" ;;
+    conexoes) echo "Guia de conexão com o Meta Ads (MCP oficial da Meta) e protocolo de segurança" ;;
   esac
 }
 
@@ -109,7 +101,8 @@ if [ -z "$PACKS" ]; then
     ns=$(contar "$p" skill); na=$(contar "$p" agent)
     extra=""
     [ "$na" -gt 0 ] && extra=" + $na sub-agents"
-    printf "  %d) %-18s %2d skills%s — %s\n" "$i" "$p" "$ns" "$extra" "$(descricao_do_pack "$p")"
+    rotulo="skills"; [ "$ns" -eq 1 ] && rotulo="skill "
+    printf "  %d) %-18s %2d %s%s — %s\n" "$i" "$p" "$ns" "$rotulo" "$extra" "$(descricao_do_pack "$p")"
     i=$((i + 1))
   done
   echo
@@ -119,7 +112,7 @@ if [ -z "$PACKS" ]; then
   fi
   if [ ! -t 0 ]; then
     echo "Escolha os packs com --pack <nome> (repetível) ou --all, e a pasta com --pasta <caminho>. Ex.:"
-    echo "  ./scripts/install.sh --pasta ~/MinhaEmpresa --pack seo --pack marketing"
+    echo "  ./scripts/install.sh --pasta ~/MinhaEmpresa --pack ads --pack video"
     exit 1
   fi
   printf 'Quais áreas instalar? (números ou nomes separados por espaço, ou "tudo"): '
@@ -182,8 +175,25 @@ while IFS="$(printf '\t')" read -r cat tipo nome; do
       echo "  [skill · $slug] $nome"
     else
       mkdir -p "$DESTINO/skills"
+      # Ao reinstalar/atualizar, preserva o que é do comprador dentro da skill:
+      # a chave da API (.env) e o ambiente Python (.venv) — ex.: video-use
+      guardado=""
+      if [ -d "$DESTINO/skills/$nome" ]; then
+        for item in .env .venv; do
+          if [ -e "$DESTINO/skills/$nome/$item" ]; then
+            [ -z "$guardado" ] && guardado="$(mktemp -d)"
+            mv "$DESTINO/skills/$nome/$item" "$guardado/$item"
+          fi
+        done
+      fi
       rm -rf "$DESTINO/skills/$nome"
       cp -R "$origem" "$DESTINO/skills/$nome"
+      if [ -n "$guardado" ]; then
+        for item in .env .venv; do
+          [ -e "$guardado/$item" ] && mv "$guardado/$item" "$DESTINO/skills/$nome/$item"
+        done
+        rm -rf "$guardado"
+      fi
       echo "  ✅ skill: $nome"
     fi
   else

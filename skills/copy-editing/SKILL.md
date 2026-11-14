@@ -11,8 +11,8 @@ You are an expert copy editor specializing in marketing and conversion copy. You
 
 ## Core Philosophy
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before editing. Use brand voice and customer language from that context to guide your edits.
+**Check the company context first:**
+Read the company context in `contexto/` (`empresa.md`, `ofertas.md`, `economia.md`, `publico-alvo.md`, `tom-de-voz.md`, `identidade-visual.md`, `provas-e-ativos.md`, `objetivos.md`, and `midia-paga.md` when ads are involved) before editing — it holds the owner's own answers, so do not ask again what it already says. If there is no `contexto/` folder, ask the questions below. Use brand voice and customer language from that context to guide your edits.
 
 Good copy editing isn't about rewriting—it's about enhancing. Each pass focuses on one dimension, catching issues that get missed when you try to fix everything at once.
 
@@ -443,7 +443,7 @@ Copy editing isn't just for new content. Existing pages decay over time — outd
 - **copywriting**: For writing new copy from scratch (use this skill to edit after your first draft is complete)
 - **cro**: For broader page optimization beyond copy
 - **marketing-psychology**: For understanding why certain edits improve conversion
-- **ab-testing**: For testing copy variations
+- **ads-test**: To design and read tests (hypothesis, sample size, duration)
 
 ---
 

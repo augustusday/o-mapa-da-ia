@@ -1,5 +1,6 @@
 # Staging de repositórios clonados (curadoria antes de entrar no produto)
 _clones/
+_arquivo-v1/
 
 # Claude Code — configuração local da máquina
 .claude/settings.local.json
@@ -16,6 +17,9 @@ Thumbs.db
 node_modules/
 .env
 .env.*
+!.env.example
+.venv/
+__pycache__/
 
 # Artefatos de build (ZIP de entrega)
 dist/

@@ -9,33 +9,27 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "manifest.tsv")
 
 FONTES = {
-    "SEO": ("[claude-seo](https://github.com/AgriciDaniel/claude-seo)", "MIT © Daniel Agrici"),
+    "Tráfego Pago": ("[claude-ads](https://github.com/AgriciDaniel/claude-ads)", "MIT © Daniel Agrici"),
     "Marketing": ("[marketingskills](https://github.com/coreyhaines31/marketingskills)", "MIT © Corey Haines"),
-    "Documentos & Escritório": ("**O Mapa da IA** (suíte Studio)", "autoral © 2026 Dayrell AI"),
-    "Design": ("[emilkowalski/skills](https://github.com/emilkowalski/skills)", "MIT © Emil Kowalski"),
-    "Vídeo & Motion": ("[hyperframes](https://github.com/heygen-com/hyperframes)", "Apache-2.0 © HeyGen"),
-    "Finanças Empresariais": ("[anthropics/financial-services](https://github.com/anthropics/financial-services)", "Apache-2.0 © Anthropic"),
-    "Mercado Financeiro": ("[anthropics/financial-services](https://github.com/anthropics/financial-services)", "Apache-2.0 © Anthropic"),
-    "Produtividade & Criação": ("[anthropics/skills](https://github.com/anthropics/skills)", "Apache-2.0 © Anthropic"),
+    "Vídeo": ("[video-use](https://github.com/browser-use/video-use) e [hyperframes](https://github.com/heygen-com/hyperframes)",
+              "MIT © Browser Use (video-use) · Apache-2.0 © HeyGen (hyperframes)"),
+    "Conexões": ("**O Mapa da IA**", "autoral © 2026 Dayrell AI"),
 }
-ORDEM = ["SEO", "Marketing", "Documentos & Escritório", "Design", "Vídeo & Motion",
-         "Finanças Empresariais", "Mercado Financeiro", "Produtividade & Criação"]
+ORDEM = ["Tráfego Pago", "Marketing", "Vídeo", "Conexões"]
 
 DESCRICAO_CATEGORIA = {
-    "Finanças Empresariais": "Para gerir e apresentar o próprio negócio: planejamento, valuation, unit economics, pitch.",
-    "Mercado Financeiro": "Para profissionais de bancos, fundos, M&A e research — conteúdo avançado.",
+    "Tráfego Pago": "A operação de anúncios da sua agência: diagnóstico de contas, planejamento de mídia, criativos, lançamento, testes, otimização, monitoramento e relatórios em 12 plataformas (Meta, Google, YouTube, TikTok, LinkedIn, Microsoft, Amazon, Apple, Pinterest, Reddit, Snapchat e X).",
+    "Marketing": "O apoio de marketing da agência: texto de páginas de venda, edição de texto, redes sociais, pesquisa com clientes, psicologia de marketing e otimização de conversão (CRO). Trabalham em cima do seu contexto da empresa.",
+    "Vídeo": "O editor de vídeo da sua agência: corta falas e pausas, corrige cor, queima legendas e cria animações e motion graphics a partir dos seus vídeos brutos — só conversando.",
+    "Conexões": "Guias para ligar a IA às contas de anúncios de verdade, com um protocolo de segurança para ler relatórios, criar campanhas pausadas e ativar só com a sua aprovação.",
 }
 
-# Skills que dependem de serviço externo com chave de API / credencial
+# Skills que dependem de serviço externo com conta, chave de API ou conexão autorizada
 API_EXTERNA = {
-    "seo-ahrefs": "Ahrefs (pago)",
-    "seo-dataforseo": "DataForSEO (pago)",
-    "seo-seranking": "SE Ranking (pago)",
-    "seo-profound": "Profound (pago)",
-    "seo-firecrawl": "Firecrawl (freemium)",
-    "seo-image-gen": "API do Google Gemini",
-    "seo-google": "credenciais Google (grátis)",
-    "seo-bing": "credenciais Bing Webmaster (grátis)",
+    "video-use": "programas no computador (ffmpeg, Python) e uma chave do ElevenLabs para transcrever — a IA instala e guia",
+    "meta-ads-mcp": "uma conta de anúncios da Meta e a conexão autorizada por você (guiada passo a passo)",
+    "ads-generate": "um provedor de geração de imagens configurado",
+    "ads-photoshoot": "um provedor de geração de imagens configurado",
 }
 
 def frontmatter_desc(path):
@@ -76,8 +70,8 @@ def frontmatter_desc(path):
         cut = cut[:217].rsplit(" ", 1)[0] + "…"
     return cut.replace("|", "\\|")
 
-def anchor(txt):
-    return re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-")
+def anchor(txt):  # slug no estilo do GitHub (mantém acentos)
+    return re.sub(r"[^\w\s-]", "", txt.lower()).strip().replace(" ", "-")
 
 skills, agents = {}, []
 with open(MANIFEST, encoding="utf-8") as f:
@@ -98,8 +92,11 @@ for cat in ORDEM:
     if cat in skills:
         out.append(f"| [{cat}](#{anchor(cat)}) | {len(skills[cat])} |")
 out.append("")
-out.append("🔑 = a skill usa um serviço externo que exige conta/chave de API (indicado na descrição). "
-           "Todas as demais funcionam sem nenhuma configuração extra.\n")
+if API_EXTERNA:
+    out.append("🔑 = a skill precisa de uma conta, chave ou conexão externa (indicado na linha da skill). "
+               "As demais funcionam sem nenhuma configuração extra.\n")
+else:
+    out.append("Todas as skills funcionam sem nenhuma configuração extra.\n")
 
 for cat in ORDEM:
     if cat not in skills:
@@ -121,8 +118,8 @@ for cat in ORDEM:
     out.append("")
 
 out.append("## Sub-agents (Claude Code)\n")
-out.append("Origem: [claude-seo](https://github.com/AgriciDaniel/claude-seo) — MIT © Daniel Agrici. "
-           "Instalados em `~/.claude/agents/` junto com o pack SEO; são acionados automaticamente pelas skills de SEO ou sob demanda.\n")
+out.append("Origem: [claude-ads](https://github.com/AgriciDaniel/claude-ads) — MIT © Daniel Agrici. "
+           "Instalados em `.claude/agents/` da sua pasta junto com o pack Tráfego Pago; são acionados automaticamente pelas skills de ads ou sob demanda (funcionam no Claude Code).\n")
 out.append("| Agent | O que faz |\n|---|---|")
 for cat, nome in sorted(agents, key=lambda x: x[1]):
     desc = frontmatter_desc(os.path.join(ROOT, "agents", nome + ".md"))

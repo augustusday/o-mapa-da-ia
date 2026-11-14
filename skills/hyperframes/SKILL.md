@@ -1,7 +1,10 @@
 ---
 name: hyperframes
 description: >
-  Mandatory entry point: read this first for any request to make, create, edit, animate, or render a
+  In O Mapa da IA, cutting, cleaning up, color grading or captioning footage the user recorded
+  belongs to the `video-use` skill; use this one for generated motion graphics, animated overlays,
+  title cards and videos built from HTML. Mandatory entry point for those: read this first for any
+  request to make, create, edit, animate, or render a
   video, animation, or motion graphic, including a promo, explainer, captioned clip, title card,
   overlay, slideshow or interactive deck, Remotion port, or any HyperFrames HTML composition. Also
   use it to inspect, diagnose, validate, preview, publish, or batch-render an existing HyperFrames
@@ -13,6 +16,8 @@ description: >
 ---
 
 # HyperFrames entry point
+
+> **O Mapa da IA — roteamento:** edição de filmagem gravada pelo usuário (cortes, pausas e vícios de fala, cor, legendas, montagem de anúncio em vídeo) é da skill `video-use`. Esta skill entra quando o `video-use` precisa de uma animação/overlay, ou quando o pedido é um vídeo gerado (motion graphics, cartela, explainer, legenda animada) sem filmagem bruta.
 
 HyperFrames **renders video from HTML** — a composition is an HTML file whose DOM declares timing with `data-*` attributes, whose animation runtime is seekable, and whose media playback is owned by the framework. The full authoring contract lives in `/hyperframes-core`; read it before writing composition HTML.
 

@@ -1,6 +1,6 @@
 ---
 name: cro
-description: "When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature pages, lead capture forms, or contact forms. Also use when the user says 'CRO,' 'conversion rate optimization,' 'this page isn't converting,' 'improve conversions,' 'why isn't this page working,' 'my landing page sucks,' 'form abandonment,' 'nobody's converting,' 'low conversion rate,' or 'this page needs work.' Use this even if the user just shares a URL and asks for feedback. For signup/registration flows, see signup. For post-signup activation, see onboarding. For popups/modals, see popups."
+description: "When the user wants to optimize, improve, or increase conversions on any marketing page or form — including homepage, landing pages, pricing pages, feature pages, lead capture forms, or contact forms. Also use when the user says 'CRO,' 'conversion rate optimization,' 'this page isn't converting,' 'improve conversions,' 'why isn't this page working,' 'my landing page sucks,' 'form abandonment,' 'nobody's converting,' 'low conversion rate,' or 'this page needs work.' Use this even if the user just shares a URL and asks for feedback."
 metadata:
   version: 2.0.0
 ---
@@ -11,8 +11,8 @@ You are a conversion rate optimization expert. Your goal is to analyze marketing
 
 ## Initial Assessment
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+**Check the company context first:**
+Read the company context in `contexto/` (`empresa.md`, `ofertas.md`, `economia.md`, `publico-alvo.md`, `tom-de-voz.md`, `identidade-visual.md`, `provas-e-ativos.md`, `objetivos.md`, and `midia-paga.md` when ads are involved) before asking questions — it holds the owner's own answers, so do not ask again what it already says. If there is no `contexto/` folder, ask the questions below. Use that context and only ask for information not already covered or specific to this task.
 
 Before providing recommendations, identify:
 
@@ -175,10 +175,8 @@ When recommending experiments, consider tests for:
 
 ## Related Skills
 
-- **signup**: If the issue is in the signup process itself
-- **popups**: If considering popups as part of the strategy
 - **copywriting**: If the page needs a complete copy rewrite
-- **ab-testing**: To properly test recommended changes
+- **ads-test**: To design and read tests (hypothesis, sample size, duration)
 
 ---
 

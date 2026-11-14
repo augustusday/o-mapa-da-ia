@@ -1,177 +1,64 @@
-SEO	skill	seo-audit
-SEO	skill	seo-backlinks
-SEO	skill	seo-cluster
-SEO	skill	seo-competitor-pages
-SEO	skill	seo-content-brief
-SEO	skill	seo-content
-SEO	skill	seo-dataforseo
-SEO	skill	seo-drift
-SEO	skill	seo-ecommerce
-SEO	skill	seo-flow
-SEO	skill	seo-geo
-SEO	skill	seo-google
-SEO	skill	seo-hreflang
-SEO	skill	seo-image-gen
-SEO	skill	seo-images
-SEO	skill	seo-local
-SEO	skill	seo-maps
-SEO	skill	seo-page
-SEO	skill	seo-plan
-SEO	skill	seo-programmatic
-SEO	skill	seo-schema
-SEO	skill	seo-sitemap
-SEO	skill	seo-sxo
-SEO	skill	seo-technical
-SEO	skill	seo
-SEO	agent	seo-backlinks
-SEO	agent	seo-cluster
-SEO	agent	seo-content
-SEO	agent	seo-dataforseo
-SEO	agent	seo-drift
-SEO	agent	seo-ecommerce
-SEO	agent	seo-flow
-SEO	agent	seo-geo
-SEO	agent	seo-google
-SEO	agent	seo-image-gen
-SEO	agent	seo-local
-SEO	agent	seo-maps
-SEO	agent	seo-performance
-SEO	agent	seo-schema
-SEO	agent	seo-sitemap
-SEO	agent	seo-sxo
-SEO	agent	seo-technical
-SEO	agent	seo-visual
-SEO	skill	seo-ahrefs
-SEO	skill	seo-bing
-SEO	skill	seo-firecrawl
-SEO	skill	seo-profound
-SEO	skill	seo-seranking
-SEO	skill	seo-unlighthouse
-Marketing	skill	ab-testing
-Marketing	skill	ad-creative
-Marketing	skill	ads
-Marketing	skill	analytics
-Marketing	skill	aso
-Marketing	skill	attribution
-Marketing	skill	churn-prevention
-Marketing	skill	co-marketing
-Marketing	skill	cold-email
-Marketing	skill	community-marketing
-Marketing	skill	competitor-profiling
-Marketing	skill	content-strategy
+Tráfego Pago	skill	ads
+Tráfego Pago	skill	ads-amazon
+Tráfego Pago	skill	ads-apple
+Tráfego Pago	skill	ads-attribution
+Tráfego Pago	skill	ads-audit
+Tráfego Pago	skill	ads-budget
+Tráfego Pago	skill	ads-competitor
+Tráfego Pago	skill	ads-create
+Tráfego Pago	skill	ads-creative
+Tráfego Pago	skill	ads-dna
+Tráfego Pago	skill	ads-generate
+Tráfego Pago	skill	ads-google
+Tráfego Pago	skill	ads-landing
+Tráfego Pago	skill	ads-launch
+Tráfego Pago	skill	ads-linkedin
+Tráfego Pago	skill	ads-math
+Tráfego Pago	skill	ads-meta
+Tráfego Pago	skill	ads-microsoft
+Tráfego Pago	skill	ads-monitor
+Tráfego Pago	skill	ads-optimize
+Tráfego Pago	skill	ads-photoshoot
+Tráfego Pago	skill	ads-pinterest
+Tráfego Pago	skill	ads-plan
+Tráfego Pago	skill	ads-reddit
+Tráfego Pago	skill	ads-report
+Tráfego Pago	skill	ads-server-side-tracking
+Tráfego Pago	skill	ads-setup
+Tráfego Pago	skill	ads-snapchat
+Tráfego Pago	skill	ads-test
+Tráfego Pago	skill	ads-tiktok
+Tráfego Pago	skill	ads-x
+Tráfego Pago	skill	ads-youtube
+Tráfego Pago	agent	audit-amazon
+Tráfego Pago	agent	audit-apple
+Tráfego Pago	agent	audit-budget
+Tráfego Pago	agent	audit-creative
+Tráfego Pago	agent	audit-google
+Tráfego Pago	agent	audit-linkedin
+Tráfego Pago	agent	audit-meta
+Tráfego Pago	agent	audit-microsoft
+Tráfego Pago	agent	audit-pinterest
+Tráfego Pago	agent	audit-policy-compliance
+Tráfego Pago	agent	audit-reddit
+Tráfego Pago	agent	audit-regulatory-compliance
+Tráfego Pago	agent	audit-snapchat
+Tráfego Pago	agent	audit-tiktok
+Tráfego Pago	agent	audit-tracking
+Tráfego Pago	agent	audit-x
+Tráfego Pago	agent	audit-youtube
+Tráfego Pago	agent	copy-writer
+Tráfego Pago	agent	creative-strategist
+Tráfego Pago	agent	format-adapter
+Tráfego Pago	agent	research-worker
+Tráfego Pago	agent	source-verifier
+Tráfego Pago	agent	visual-designer
 Marketing	skill	copy-editing
 Marketing	skill	copywriting
 Marketing	skill	cro
 Marketing	skill	customer-research
-Marketing	skill	directory-submissions
-Marketing	skill	emails
-Marketing	skill	free-tools
-Marketing	skill	image
-Marketing	skill	influencer-marketing
-Marketing	skill	launch
-Marketing	skill	lead-magnets
-Marketing	skill	marketing-council
-Marketing	skill	marketing-ideas
-Marketing	skill	marketing-loops
-Marketing	skill	marketing-plan
 Marketing	skill	marketing-psychology
-Marketing	skill	offers
-Marketing	skill	onboarding
-Marketing	skill	paywalls
-Marketing	skill	popups
-Marketing	skill	pricing
-Marketing	skill	product-marketing
-Marketing	skill	prospecting
-Marketing	skill	public-relations
-Marketing	skill	referrals
-Marketing	skill	revops
-Marketing	skill	sales-enablement
-Marketing	skill	signup
-Marketing	skill	site-architecture
-Marketing	skill	sms
 Marketing	skill	social
-Marketing	skill	video
-Design	skill	emil-design-eng
-Design	skill	apple-design
-Vídeo & Motion	skill	hyperframes
-Finanças Empresariais	skill	audit-xls
-Mercado Financeiro	skill	earnings-analysis
-Mercado Financeiro	skill	earnings-preview
-Mercado Financeiro	skill	model-update
-Mercado Financeiro	skill	morning-note
-Finanças Empresariais	skill	xlsx-author
-Mercado Financeiro	skill	break-trace
-Mercado Financeiro	skill	gl-recon
-Mercado Financeiro	skill	kyc-doc-parse
-Mercado Financeiro	skill	kyc-rules
-Finanças Empresariais	skill	competitive-analysis
-Finanças Empresariais	skill	comps-analysis
-Mercado Financeiro	skill	idea-generation
-Finanças Empresariais	skill	pptx-author
-Mercado Financeiro	skill	sector-overview
-Finanças Empresariais	skill	client-report
-Mercado Financeiro	skill	client-review
-Finanças Empresariais	skill	investment-proposal
-Finanças Empresariais	skill	3-statement-model
-Finanças Empresariais	skill	dcf-model
-Mercado Financeiro	skill	lbo-model
-Mercado Financeiro	skill	accrual-schedule
-Mercado Financeiro	skill	roll-forward
-Finanças Empresariais	skill	variance-commentary
-Mercado Financeiro	skill	deck-refresh
-Mercado Financeiro	skill	ib-check-deck
-Finanças Empresariais	skill	pitch-deck
-Mercado Financeiro	skill	nav-tieout
-Mercado Financeiro	skill	ic-memo
-Mercado Financeiro	skill	portfolio-monitoring
-Mercado Financeiro	skill	returns-analysis
-Mercado Financeiro	skill	bond-futures-basis
-Mercado Financeiro	skill	bond-relative-value
-Mercado Financeiro	skill	equity-research
-Mercado Financeiro	skill	fixed-income-portfolio
-Mercado Financeiro	skill	fx-carry-trade
-Mercado Financeiro	skill	macro-rates-monitor
-Mercado Financeiro	skill	option-vol-analysis
-Mercado Financeiro	skill	swap-curve-strategy
-Finanças Empresariais	skill	funding-digest
-Finanças Empresariais	skill	tear-sheet
-Mercado Financeiro	skill	catalyst-calendar
-Mercado Financeiro	skill	initiating-coverage
-Mercado Financeiro	skill	thesis-tracker
-Finanças Empresariais	skill	clean-data-xls
-Finanças Empresariais	skill	ppt-template-creator
-Mercado Financeiro	skill	buyer-list
-Mercado Financeiro	skill	cim-builder
-Mercado Financeiro	skill	datapack-builder
-Mercado Financeiro	skill	deal-tracker
-Mercado Financeiro	skill	merger-model
-Mercado Financeiro	skill	process-letter
-Mercado Financeiro	skill	strip-profile
-Mercado Financeiro	skill	teaser
-Finanças Empresariais	skill	ai-readiness
-Mercado Financeiro	skill	dd-checklist
-Mercado Financeiro	skill	dd-meeting-prep
-Mercado Financeiro	skill	deal-screening
-Mercado Financeiro	skill	deal-sourcing
-Finanças Empresariais	skill	unit-economics
-Mercado Financeiro	skill	value-creation-plan
-Finanças Empresariais	skill	financial-plan
-Mercado Financeiro	skill	portfolio-rebalance
-Mercado Financeiro	skill	tax-loss-harvesting
-Produtividade & Criação	skill	algorithmic-art
-Produtividade & Criação	skill	brand-guidelines
-Produtividade & Criação	skill	canvas-design
-Produtividade & Criação	skill	claude-api
-Produtividade & Criação	skill	discernment-nudge
-Produtividade & Criação	skill	frontend-design
-Produtividade & Criação	skill	internal-comms
-Produtividade & Criação	skill	mcp-builder
-Produtividade & Criação	skill	skill-creator
-Produtividade & Criação	skill	slack-gif-creator
-Produtividade & Criação	skill	theme-factory
-Produtividade & Criação	skill	web-artifacts-builder
-Produtividade & Criação	skill	webapp-testing
-Documentos & Escritório	skill	docx-studio
-Documentos & Escritório	skill	xlsx-studio
-Documentos & Escritório	skill	pptx-studio
-Documentos & Escritório	skill	pdf-studio
+Conexões	skill	meta-ads-mcp
+Vídeo	skill	video-use
+Vídeo	skill	hyperframes
